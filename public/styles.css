@@ -1818,6 +1818,62 @@ html.draw .section h2.drawn::after { clip-path: inset(0 0 0 0); }
   border-color: var(--gold);
 }
 
+/* --- Photo states --------------------------------------------------------
+   The site ships with drawn icons because inventing food photography would
+   be a lie about what leaves this kitchen. The moment a real photo is added
+   to a dish in menu-data.js, these rules take over: the icon's circle gives
+   way to a frame, and the caveat label removes itself.
+
+   Nothing here is active until a dish actually has a `photo`, so it is safe
+   to ship ahead of the photographs.
+   ------------------------------------------------------------------------ */
+
+/* Menu row: a drawn mark belongs in a circle, a plate of food does not. */
+.dish-thumb.has-photo {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-sm);
+  background: none;
+}
+
+/* Board chit: the band bleeds to the chit's edges and squares off the top
+   corners against the card's own radius. */
+.board-card-photo {
+  display: block;
+  margin: -1.35rem -1.35rem 1rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-alt);
+}
+
+.board-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The same grade the gallery uses, so photos from different days and
+     different phones still read as one set. */
+  filter: saturate(0.94) contrast(1.05);
+}
+
+.board-card.has-photo .stamp { top: 10px; }
+
+/* Order chit: the photo sits under the No. header, full width to the tear
+   line, where it becomes the subject rather than a thumbnail. */
+.modal-media.has-photo {
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 -1.75rem 1rem;
+  border-radius: 0;
+  border: 0;
+  background: none;
+}
+
+@media (max-width: 520px) {
+  .board-card-photo { aspect-ratio: 16 / 9; }
+}
+
 /* --- Location: the fact competitors cannot copy -------------------------- */
 
 .hours-giant {
