@@ -207,6 +207,13 @@
 
   function renderMedia(container, item) {
     clear(container);
+
+    /* A photograph and a drawn icon want opposite shapes: the icon reads as
+       a mark in a circle, a photo reads as a plate in a frame. The class
+       lets the stylesheet treat them as the two different things they are,
+       rather than cropping food into a 46px circle. */
+    if (container.classList) container.classList.toggle("has-photo", !!item.photo);
+
     if (item.photo) {
       var img = document.createElement("img");
       img.src = item.photo;
@@ -634,7 +641,21 @@
 
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "board-card";
+      card.className = "board-card" + (item.photo ? " has-photo" : "");
+
+      /* The band bleeds to the chit's edges, so a real photo turns the card
+         into something closer to a printed menu card. Added first so it sits
+         at the top; the stamp is absolutely positioned and overlaps it. */
+      if (item.photo) {
+        var band = document.createElement("span");
+        band.className = "board-card-photo";
+        var bandImg = document.createElement("img");
+        bandImg.src = item.photo;
+        bandImg.alt = "";
+        bandImg.loading = "lazy";
+        band.appendChild(bandImg);
+        card.appendChild(band);
+      }
 
       if (code === BEST_SELLER) {
         var star = document.createElement("span");
