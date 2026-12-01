@@ -417,7 +417,7 @@ html.draw .site-header.is-stuck .brand {
     radial-gradient(130% 70% at 50% 0%, rgba(154, 26, 43, 0.5) 0%, transparent 62%),
     linear-gradient(165deg, var(--maroon-dark) 0%, #3a0810 100%);
   color: var(--cream);
-  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem);
   overflow: hidden;
 }
 
@@ -456,7 +456,7 @@ html.draw .site-header.is-stuck .brand {
 /* Painted, not typeset: the hard offset shadow is the signwriter's drop
    shade, the way the letters on the real board carry one. */
 .hero-word {
-  font-size: clamp(4.1rem, 14.5vw, 11.6rem);
+  font-size: clamp(4.1rem, 14.5vw, 8.5rem);
   font-weight: 620;
   line-height: 1;
   letter-spacing: -0.005em;
@@ -481,8 +481,11 @@ html.draw .site-header.is-stuck .brand {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  /* NOT center: the photo column is far taller than the copy, so centring
+     pushed the copy — and every call to action with it — down the page.
+     Top-aligned, the copy starts where the eye already is. */
+  align-items: start;
+  margin-top: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
 .hero-eyebrow {
@@ -491,7 +494,7 @@ html.draw .site-header.is-stuck .brand {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero-lead {
@@ -512,8 +515,8 @@ html.draw .site-header.is-stuck .brand {
   font-size: var(--step-1);
   line-height: 1.55;
   color: rgba(253, 246, 227, 0.78);
-  max-width: 46ch;
-  margin-bottom: 1.5rem;
+  max-width: 58ch;
+  margin-bottom: 1.1rem;
 }
 
 .hero-open {
@@ -620,12 +623,41 @@ html.draw .site-header.is-stuck .brand {
    WhatsApp — the glyph says so — but the button wears the brand's own
    sambal, so Meta's colour no longer holds the page. White on sambal
    measures 6.9:1. */
-.btn-whatsapp {
+.btn-whatsapp,
+.btn-primary {
   background: var(--sambal);
   color: var(--white);
 }
 
-.btn-whatsapp:hover { background: var(--sambal-deep); }
+.btn-whatsapp:hover,
+.btn-primary:hover { background: var(--sambal-deep); }
+
+/* WhatsApp steps back to secondary now that the menu leads, but it is still
+   the restaurant's actual ordering channel — so it keeps a faint gold wash
+   rather than thinning out into a plain outline beside the filled button. */
+.btn-wa-outline { background: rgba(232, 185, 35, 0.10); }
+.btn-wa-outline:hover { background: rgba(232, 185, 35, 0.20); }
+
+/* An event planner is not the same visitor as a hungry diner, and should not
+   have to scroll six screens to discover catering exists. Kept as a quiet
+   text link so it adds a third path without a third button. */
+.hero-catering-link {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.hero-catering-link a {
+  color: var(--gold-light);
+  text-decoration-color: rgba(244, 216, 120, 0.45);
+  text-underline-offset: 4px;
+}
+
+.hero-catering-link a::after {
+  content: " \2192";          /* → */
+  text-decoration: none;
+}
+
+.hero-catering-link a:hover { color: var(--gold); }
 
 .btn-outline {
   background: transparent;
@@ -1895,7 +1927,13 @@ html.draw .section h2.drawn::after { clip-path: inset(0 0 0 0); }
 
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .hero-figure { order: -1; max-width: 320px; margin-inline: auto; }
+
+  /* The arch photo used to come FIRST here (order: -1), which pushed every
+     action below the fold: measured at 390px, the first CTA sat 1.4 screens
+     down and a diner saw nothing tappable on arrival. The photo is now the
+     reward for scrolling, not the barrier to it. */
+  .hero-figure { max-width: 320px; margin-inline: auto; margin-top: 2rem; }
+
   .about-grid,
   .catering-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -1947,6 +1985,30 @@ html.draw .section h2.drawn::after { clip-path: inset(0 0 0 0); }
   .form-row-split { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
+}
+
+/* --- Short viewports -----------------------------------------------------
+   Fold position is a function of viewport HEIGHT, and width-based queries
+   miss it entirely: a 1366x768 laptop and an iPad in landscape have ample
+   width for the full monument but only ~768px of height, which pushed the
+   primary action off-screen. Measured across nine device sizes; these two
+   rules are what brings the last four above the fold.
+   ------------------------------------------------------------------------ */
+
+@media (min-width: 961px) and (max-height: 860px) {
+  .hero { padding-block: 1.25rem clamp(2rem, 5vw, 3.5rem); }
+  .hero-word { font-size: clamp(3.4rem, 9vw, 5.5rem); }
+  .hero-bismillah { font-size: 1.05rem; }
+  .hero-strap { margin-top: 0.6rem; }
+  .hero-inner { margin-top: 0.9rem; }
+  .hero-tagline { margin-bottom: 0.9rem; }
+  .hero-figure { margin-top: -2rem; }
+}
+
+@media (max-width: 480px) and (max-height: 780px) {
+  .hero-bismillah { font-size: 0.95rem; }
+  .hero-tagline { margin-bottom: 0.8rem; }
+  .hero-open { margin-bottom: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
